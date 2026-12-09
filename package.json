@@ -1,0 +1,63 @@
+{
+  "name": "kalendarz-pracowni-poc",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "module",
+  "scripts": {
+    "predev": "tsx scripts/generate-demo-config.ts",
+    "dev": "concurrently \"tsx server/index.ts\" \"vite\"",
+    "server": "tsx server/index.ts",
+    "prebuild": "tsx scripts/generate-demo-config.ts",
+    "build": "vite build && vite build --mode demo --base ./ --outDir dist/demo && node scripts/check-static-icons.js dist dist/demo",
+    "preview": "vite preview",
+    "test:e2e": "playwright test --project=desktop && playwright test --project=mobile",
+    "test:e2e:checkout": "playwright test --config=playwright.checkout.config.js",
+    "test:e2e:legacy-migration": "node scripts/run-legacy-migration-e2e.mjs",
+    "test:api-e2e": "node scripts/run-api-e2e.js",
+    "test:e2e:api-payment": "playwright test --config=playwright.api-payment.config.js",
+    "pree2e:dev": "tsx scripts/generate-demo-config.ts",
+    "e2e:dev": "concurrently \"tsx tests/e2e-server.ts\" \"vite\"",
+    "test:smtp-e2e": "tsx scripts/test-smtp-imap-e2e.js",
+    "test:smtp-connection": "node scripts/test-smtp-connection.js",
+    "test:demo": "playwright test --config=playwright.demo.config.js",
+    "test:notifications": "tsx --test tests/notifications.test.js",
+    "test:unit": "tsx --test tests/*.test.js",
+    "lint:server": "biome lint server --diagnostic-level=error",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.tools.json"
+  },
+  "dependencies": {
+    "@fontsource/material-symbols-outlined": "^5.3.9",
+    "cors": "^2.8.5",
+    "express": "^5.0.0",
+    "helmet": "8.3.0",
+    "imapflow": "^2.9.1",
+    "js-yaml": "^4.1.0",
+    "libphonenumber-js": "^1.13.15",
+    "nodemailer": "^10.1.4",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.3",
+    "@playwright/test": "^1.49.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/express": "^5.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.19.2",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
+  }
+}
